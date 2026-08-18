@@ -86,11 +86,12 @@ describe("ContextPanel", () => {
 
 	it("keeps every rendered row inside a narrow terminal", () => {
 		const frame = renderPanel(50_000, 0, 38);
-		const visibleLines = frame.split("\n").filter((line) => line.trim());
+		const renderedWidths = frame
+			.split("\n")
+			.map((line) => Bun.stringWidth(line))
+			.filter((width) => width > 0);
 
-		expect(
-			Math.max(...visibleLines.map((line) => line.length)),
-		).toBeLessThanOrEqual(38);
+		expect(Math.max(0, ...renderedWidths)).toBeLessThanOrEqual(38);
 		expect(frame).toContain("anthropic/claude-opus-5");
 		expect(frame).toContain("Tool definitions");
 	});
