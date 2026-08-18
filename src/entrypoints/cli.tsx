@@ -432,7 +432,7 @@ async function main(): Promise<void> {
 	);
 	const instance = render(app, {
 		exitOnCtrlC: false,
-		maxFps: 12,
+		maxFps: 120,
 	});
 
 	try {
@@ -464,7 +464,7 @@ async function runAuthScreen(): Promise<boolean> {
 	);
 	const instance = render(app, {
 		exitOnCtrlC: true,
-		maxFps: 12,
+		maxFps: 120,
 	});
 	await instance.waitUntilExit();
 	if (didLogin) {
